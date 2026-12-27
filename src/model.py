@@ -17,7 +17,7 @@ MATS = {  # name: (r,g,b,alpha)
     'glass': (170, 200, 215, 0.3), 'green': (62, 122, 60, 1), 'pot': (208, 203, 194, 1),
     'alu': (44, 45, 48, 1), 'rug': (62, 56, 48, 1),
     'z_arrive': (150, 185, 225, 1), 'z_recep': (232, 200, 150, 1), 'z_wait': (165, 210, 170, 1), 'z_lug': (240, 215, 130, 1),
-    'z_office': (200, 185, 225, 1), 'z_staff': (170, 215, 215, 1), 'screen': (20, 30, 45, 1), 'asphalt': (70, 72, 76, 1), 'line': (235, 235, 230, 1), 'barrier': (215, 40, 40, 1), 'board': (238, 236, 228, 1),
+    'z_office': (200, 185, 225, 1), 'z_staff': (170, 215, 215, 1), 'screen': (20, 30, 45, 1), 'asphalt': (70, 72, 76, 1), 'stone': (186, 178, 165, 1), 'paving': (158, 154, 148, 1), 'line_y': (235, 190, 40, 1), 'palm': (58, 122, 62, 1), 'hedge': (92, 132, 72, 1), 'trunk': (122, 96, 70, 1), 'line': (235, 235, 230, 1), 'barrier': (215, 40, 40, 1), 'board': (238, 236, 228, 1),
     'el_lamp': (245, 205, 40, 1), 'el_socket': (235, 120, 30, 1), 'el_switch': (40, 110, 220, 1),
     'el_out': (200, 50, 160, 1), 'el_fan': (30, 160, 160, 1), 'el_panel': (190, 30, 30, 1), 'gravel': (186, 183, 173, 1), 'art': (242, 242, 240, 1),
 }
@@ -182,22 +182,21 @@ for a, b, c, d in [(0, XI, 0, 4290), (0, 5990, 4290, YI), (9395, XI, 4290, YI)]:
     box('Ceiling finish', 'Ceiling', 'ceil', a, b, c, d, H - 12, H - 2)
 
 # ---------------- Reception: opposite the entrance door (X 6110-7060), facing the parking; back to the stair wall ----------------
-# straight check-in counter, 2000 x 600: free passage at both ends, a staff zone 1130 deep behind it, entered from either end
-dx0, dx1, dS, dN = 6150, 8150, 2500, 3100
-DXL = dx1 - 700                              # east 700 mm of the counter is a lower wood section, flush with the rest
-box('Desk body', 'Reception', 'metal', dx0, DXL, dS, dS + 250, 0, 1080)
-box('Desk top edge', 'Reception', 'steel', dx0 - 20, DXL, dS - 40, dS + 250, 1080, 1100)
-prism('Desk wood front', 'Reception', 'wood', 'y', [(dx0 + 700, 0), (DXL, 0), (DXL, 1000)], dS - 20, dS)   # wood triangle on the brushed metal front
-box('Desk end panel', 'Reception', 'metal', dx0, dx0 + 40, dS + 250, dN, 0, 1080)
-box('Desk worktop', 'Reception', 'wood_dark', dx0 + 40, DXL, dS + 250, dN, 700, 740)                      # staff worktop behind the high front
-box('Desk low counter', 'Reception', 'wood', DXL, dx1, dS, dS + 250, 0, 760)
-box('Desk low counter end', 'Reception', 'wood', dx1 - 40, dx1, dS + 250, dN, 0, 760)
-box('Desk low counter top', 'Reception', 'wood', DXL, dx1, dS - 40, dN, 760, 800)
-# back wall on the existing stair wall: terrazzo panel with a TV, wood slats on both sides
-box('Terrazzo feature wall', 'Reception', 'terrazzo', 6550, 8250, 4230, 4290, 0, H - 250)
-box('TV', 'Reception', 'screen', 6950, 7850, 4195, 4230, 1350, 1900)
-for xs in list(range(6010, 6540, 60)) + list(range(8260, 9470, 60)):
-    box('Wood slat', 'Reception', 'wood', xs, xs + 35, 4250, 4290, 0, H - 250)
+# desk after the designer's latest render: a rough stone block with a wood shelf for guests, in front of a wood slat panel 2500 wide
+# with the lettering. Footprint stays 2000 x 600 plus the shelf, so both end passages and the staff zone behind are kept.
+dx0, dx1, dS, dN = 6250, 8250, 2500, 3100   # centred on the 2500 panel (X 6000-8500)
+BX1 = dx1 - 300                              # east end of the stone block; the shelf runs 300 past it
+box('Desk stone block', 'Reception', 'stone', dx0, BX1, dS, dS + 350, 0, 1050)
+box('Desk stone block (rough top)', 'Reception', 'stone', dx0 + 60, BX1 - 90, dS + 30, dS + 320, 1050, 1090)
+box('Desk stone block (rough face)', 'Reception', 'stone', dx0 + 150, BX1 - 350, dS - 40, dS, 80, 960)
+box('Desk stone return', 'Reception', 'stone', dx0, dx0 + 120, dS + 350, dN, 0, 1050)
+box('Desk worktop', 'Reception', 'wood_dark', dx0 + 120, BX1, dS + 350, dN, 700, 740)                    # staff worktop behind the block
+box('Desk guest shelf', 'Reception', 'wood', 7050, dx1, dS - 300, dS, 720, 800)                          # wood shelf on the guest side, as on the render
+box('Desk guest shelf end', 'Reception', 'wood', BX1, dx1, dS, dS + 350, 720, 800)
+# back wall on the existing stair wall: wood slat panel 2500 wide (width given by the owner), full height
+box('Wood panel 2500', 'Reception', 'wood_dark', 6000, 8500, 4250, 4290, 0, H)
+for xs in range(6000, 8500, 50):
+    box('Wood slat', 'Reception', 'wood', xs, xs + 35, 4215, 4250, 0, H)
 
 # ================= v4: functional fit-out (reception, management, security, check-in, luggage, valuables) =================
 SV = 'Service'
@@ -209,11 +208,9 @@ for yy in (170, 1000):
     box('Luggage trolley post', SV, 'el_lamp', 7710, 7740, yy, yy + 30, 220, 1750)
 box('Luggage trolley rail', SV, 'el_lamp', 7710, 7740, 170, 1030, 1720, 1750)
 # --- reception desk seats: guard 2 at the west end next to the stair door (entrance to the 2nd floor), receptionist at the east end
-for xx in (6350, 7000):
+for xx in (6450, 7150):
     box('Desk chair seat', SV, 'accent', xx, xx + 500, 3200, 3680, 420, 500)
     box('Desk chair back', SV, 'accent', xx, xx + 500, 3630, 3680, 500, 950)
-# --- tall black cabinet for keys and parcels, left of the terrazzo panel (as on the renders)
-box('Cabinet (keys, parcels)', SV, 'steel', 6000, 6500, 3960, 4250, 0, 2100)
 # --- site map of the 30 townhouses, first thing seen on the left of the door
 box('Site map frame', SV, 'steel', 9515, 9530, 2000, 2760, 980, 2120)      # on the security wall next to the sofa and the luggage door
 box('Site map board', SV, 'board', 9505, 9515, 2040, 2720, 1020, 2080)
@@ -288,10 +285,57 @@ box('Guard 1 chair back', SV, 'fabric', 10950, 11000, 650, 1150, 500, 950)
 box('Camera over guard 1', SV, 'el_panel', 10500, 10620, 840, 960, H - 130, H)
 box('CCTV / server cabinet', SV, 'steel', 9720, 10120, 60, 460, 0, 1800)
 
-# --- site context (assumed geometry): parking along the long wall with the door, barrier to the villas at the corner of the security room
-box('Parking', 'Site', 'asphalt', XW - 600, XE + 5000, YS - 5500, YS, -150, -20)
-for xs in range(0, 12501, 2500):
-    box('Parking line', 'Site', 'line', xs - 50, xs + 50, YS - 5000, YS - 400, -20, -14)
+# --- site: parking in front of the entrance, from the owner's marking plan (1 paving = 200 mm). The plan is drawn over an aerial photo;
+#     it is placed here by the entrance door and the facade line, so positions are good to about one paving. The outdoor guard booth is removed.
+PK = 0.0665                                  # photo pixels per mm in the plan
+def pk(xi, yi): return (6585 + (yi - 439) / PK, YS - (1514 - xi) / PK)          # plan pixel -> model (X, Y)
+def pline(name, mat, a, b, w=100):
+    (x0, y0), (x1, y1) = pk(*a), pk(*b); L = math.hypot(x1 - x0, y1 - y0)
+    if L < 1: return
+    nx, ny = -(y1 - y0) / L * w / 2, (x1 - x0) / L * w / 2
+    prism(name, 'Site', mat, 'z', [(x0 - nx, y0 - ny), (x1 - nx, y1 - ny), (x1 + nx, y1 + ny), (x0 + nx, y0 + ny)], -20, 5)
+def hatch(name, poly, step=40):
+    n = len(poly)
+    for k in range(n): pline(name + ' frame', 'line_y', poly[k], poly[(k + 1) % n], 120)
+    cx = sum(p[0] for p in poly) / n; cy = sum(p[1] for p in poly) / n
+    cs = [p[0] + p[1] for p in poly]
+    c = min(cs) + step
+    while c < max(cs):                       # diagonals x + y = c, clipped to the convex zone
+        t0, t1 = -1e9, 1e9; ok = True
+        for k in range(n):
+            (ax, ay), (bx, by) = poly[k], poly[(k + 1) % n]
+            ex, ey = bx - ax, by - ay
+            sgn = 1 if ex * (cy - ay) - ey * (cx - ax) > 0 else -1
+            f0 = sgn * (ex * (0 - ay) - ey * (c - ax)); df = sgn * (ex * (-1) - ey * 1)   # point (c + t, -t)
+            if abs(df) < 1e-9:
+                if f0 < 0: ok = False
+            elif df > 0: t0 = max(t0, -f0 / df)
+            else: t1 = min(t1, -f0 / df)
+        if ok and t1 - t0 > 5: pline(name + ' hatch', 'line_y', (c + t0, -t0), (c + t1, -t1), 100)
+        c += step
+box('Parking paving', 'Site', 'paving', XW - 600, XE + 5000, YS - 22400, YS, -150, -20)
+for xi in (112, 285, 458, 632): pline('Car bay line (3 cars)', 'line', (xi, 178), (xi, 497))
+pline('Row A front line', 'line', (790, 175), (1322, 175))
+for i in range(9): pline('Row A bay line (8 bikes)', 'line', (710 + 66.5 * i, 308), (790 + 66.5 * i, 175))
+pline('Row C front line', 'line', (712, 425), (1310, 425))
+for i in range(10): pline('Row C bay line (9 bikes)', 'line', (632 + 66.5 * i, 558), (712 + 66.5 * i, 425))
+pline('Row B front line', 'line', (517, 808), (1315, 808))
+for i in range(13): pline('Row B bay line (12 bikes)', 'line', (437 + 66.5 * i, 675), (517 + 66.5 * i, 808))
+for i in range(11): pline('Row D bay line (10 bikes, 45 deg)', 'line', (352 + 80 * i, 973), (485 + 80 * i, 840))
+for i in range(4): pline('Row E bay line (3 bikes)', 'line', (1395, 186 + 53 * i), (1514, 186 + 53 * i))
+for i in range(6): pline('Row F bay line (5 bikes)', 'line', (1395, 533 + 53 * i), (1514, 533 + 53 * i))
+hatch('No parking: entry', [(115, 513), (428, 513), (428, 835), (115, 835)])
+hatch('No parking: door', [(1318, 345), (1505, 345), (1505, 533), (1318, 533)])
+hatch('No parking: small door', [(1243, 305), (1318, 172), (1393, 172), (1393, 305)])
+(hx0, hy0), (hx1, hy1) = pk(440, 812), pk(1300, 838)
+box('Palm bed kerb', 'Site', 'hedge', hx0, hx1, hy0, hy1, -20, 130)
+for xi, yi in ((470, 880), (640, 850), (880, 842), (1140, 832), (1410, 850)):
+    px_, py_ = pk(xi, yi)
+    cyl('Palm trunk', 'Site', 'trunk', px_, py_, 160, 110, -20, 3600, 8)
+    cyl('Palm crown', 'Site', 'palm', px_, py_, 1300, 500, 3600, 3900, 10)
+for xa, xb in ((215, 640), (700, 900), (1055, 1200), (1360, 1510)):
+    (gx0, gy0), (gx1, gy1) = pk(xa, 130), pk(xb, 165)
+    box('Hedge planter', 'Site', 'hedge', gx0, gx1, gy0, gy1, -20, 600)
 box('Lane to villas', 'Site', 'asphalt', XE, XE + 5000, YS, YN + 1500, -150, -20)
 BY = 730                                                   # barrier moved one glazing bay in, to the first mullion
 box('Barrier housing', 'Site', 'barrier', XE + 250, XE + 600, BY - 175, BY + 175, -20, 1050)
@@ -427,15 +471,15 @@ ROOMS2 = [('m%d' % (i + 1), 'Massage %d' % (i + 1), i * BW + BW / 2, 1150) for i
     ('sh1', 'Shower 1', 3675, 4500), ('sh2', 'Shower 2', 4650, 4500), ('spacor', 'Spa corridor', 5500, 2700),
     ('lock', 'Lockers', 6500, 3600), ('land', 'Stair landing', 9950, 4950), ('shaft', 'Shaft', 4140, 5270)]
 
-TEXTS = [{'text': 'PALM', 'x': dx0 + 130, 'y': dS - 20, 'z': 770, 'h': 150, 'f': 's', 'c': '#f4f4f2'},
-         {'text': 'STREET', 'x': dx0 + 130, 'y': dS - 20, 'z': 540, 'h': 150, 'f': 's', 'c': '#f4f4f2'}]  # f='s': on a south-facing surface, x = left edge
+TEXTS = [{'text': 'PALM STREET', 'x': 6600, 'y': 4215, 'z': 1700, 'h': 140, 'f': 's', 'c': '#ffe9c4'},      # about 1300 wide (assumed reading of the 130 cm note)
+         {'text': 'BOUTIQUE LOFTS', 'x': 6900, 'y': 4215, 'z': 1500, 'h': 60, 'f': 's', 'c': '#ffe9c4'}]  # f='s': on a south-facing surface, x = left edge
 ROOMS = [('r1', 'Warehouse Chemical', 1500, 4750), ('r2', 'Toilet', 4040, 4750), ('r3', 'Warehouse Linen', 2600, 1150),
          ('cor', 'Corridor', 3300, 3150), ('lobby', 'Lobby', 7900, 1300), ('rec', 'Reception', 7800, 3700),
          ('sec', 'Security / Office 2', 10900, 2100), ('lounge', 'Luggage Room', 10950, 4150), ('stair', 'Stairs Entrance', 5400, 4900),
          ('store', 'The Cupboard Under the Stairs', 7300, 4950),
          ('post', 'Guard 2 (greeter, luggage)', 6500, 3700), ('g1', 'Guard 1 (CCTV, radio)', 11200, 600), ('trolley', 'Luggage trolley', 7450, 600), ('wait', 'Waiting / Taxi', 8400, 2300), ('charge', 'Armchairs', 5400, 1150), ('map', 'Site Map', 9250, 2380),
          ('safe', 'Safe Deposit', 8900, 5250), ('keys', 'Keys, parcels', 6250, 3800),
-         ('barrier', 'Barrier to villas', 14300, 1150), ('hatch', 'Guard hatch', 13100, -250), ('parking', 'Parking', 6000, -2800)]
+         ('barrier', 'Barrier to villas', 14300, 1150), ('hatch', 'Guard hatch', 13100, -250), ('parking', 'Parking: 47 bikes, 3 cars', 9500, -9500)]
 PALETTES = [
     {'name': 'Black ceiling, grey accents', 'mats': {}},
     {'name': 'Royal blue ceiling', 'mats': {'ceil': (36, 84, 170)}},

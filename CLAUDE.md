@@ -59,7 +59,7 @@ Pull before you start (`git pull --ff-only`): someone else may have pushed.
 - The steel beams (size and positions); floor 2 clear height 2700. Floor 1 clear height is 2700, given by the owner.
 - Stair rise: 15 equal risers from floor to floor, about 190 (the going of 240 and the width are from the drawing).
 - Entrance door and window head heights on both floors; mullion positions of the floor 2 windows.
-- The route of the drive at the barrier and everything else outdoors.
+- The route of the drive at the barrier and the lane to the villas; palms, hedges and cars outdoors.
 - Heights of the electrical points (positions in plan are from the drawing).
 - That the shaft box on floor 2 holds plumbing risers.
 
@@ -68,12 +68,13 @@ Pull before you start (`git pull --ff-only`): someone else may have pushed.
 Version 6 follows the interior designer's renders and SketchUp layout. Versions 3 to 5 are frozen.
 
 Floor 1, lobby for a complex of 30 townhouses:
-- Reception: a straight check-in counter 2000 x 600 opposite the entrance door, with free passage at both ends (1270 to the west, 1380 to the security wall) and a staff zone 1130 deep between it and the existing stair wall, entered from either end. Brushed metal front with a wood triangle and the lettering PALM STREET (the name on the designer's renders), a lower wood section at its east end. On the stair wall behind it a terrazzo panel with a TV, wood slats on both sides and a tall black cabinet for keys and parcels.
+- Reception after the designer's latest render: a rough stone block desk (1700 long, 1050 high) with a wood shelf for guests on its east half, opposite the entrance door. Footprint 2000 x 600 plus the shelf; passage 1370 to the west and 1280 to the security wall, staff zone 1130 deep behind, entered from the east end. On the stair wall behind it a full-height wood slat panel 2500 wide (width given by the owner) with the lettering PALM STREET / BOUTIQUE LOFTS, about 1300 wide (assumed reading of a 130 cm note). The TV, the terrazzo panel and the tall cabinet for keys and parcels are gone.
 - Guard 2 sits at the west end of the desk next to the glass door to the stair; he greets guests and helps with luggage.
 - Guard 1 sits in the security room at the barrier corner: cameras and radio only, never leaves the post, the room is never left empty. The wall between that room and the lobby stays solid. An opening hatch in the first glazing bay lets drivers talk to him before the barrier.
 - Waiting zone: a straight three-seat sofa on the security wall with pictures and two sconces above it, a white and wood coffee table. In the recess of the linen store wall (500 deep, measured): blue pill-shaped wall panels, two white armchairs and a side table. The charging bar of version 5 is gone.
 - Black ceiling with black beams, light walls and floor, blue sofa and wall panels. Grey accents on the walls: decorative grey plaster on the sofa wall, dark grey paint in the armchair niche, grey paint on the stair wall behind the desk. The viewer has a palette slider that recolours the accent and the ceiling; the blue ceiling of the designer's renders is its second position.
 - Luggage room with racks; safe-deposit boxes in the cupboard under the stair.
+- Parking in front of the entrance, from the owner's marking plan (1 paving = 200 mm): 3 car bays, bike rows A (8), C (9), B (12), D (10, at 45 degrees behind the palms), E (3) and F (5) along the facade, yellow no-parking zones at the entry, the door and the small door; 47 bikes and 3 cars. Placed by the entrance door and the facade line of an aerial photo, so good to about one paving. Palms and hedges are schematic. The outdoor guard booth is removed.
 
 Materials already on site, as used so far (sizes estimated from photos, not measured): six glass panels about 1100 x 2300 as frosted lights in the spa corridor wall, one beside each cabin door; white boards for the lobby coffee table and for the spa lockers, linen shelves and tea console.
 
@@ -83,7 +84,8 @@ Floor 2, spa (test layout):
 
 ## Open questions
 
-- Whether the outdoor security booth is dropped, and how the guard sees and operates the barrier.
+- How guard 1 sees and operates the barrier now that the outdoor booth is removed.
+- What the 130 cm note on the reception render refers to; where keys and parcels are kept now that the tall cabinet is gone.
 - Where the management company sits.
 - Power for the reception desk; where phones are charged now that the charging bar is gone.
 - Whether the lettering on the desk stays PALM STREET.
