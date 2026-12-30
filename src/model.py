@@ -183,8 +183,8 @@ for a, b, c, d in [(0, XI, 0, 4290), (0, 5990, 4290, YI), (9395, XI, 4290, YI)]:
 
 # ---------------- Reception: opposite the entrance door (X 6110-7060), facing the parking; back to the stair wall ----------------
 # desk after the designer's latest render: a rough stone block with a wood shelf for guests, in front of a wood slat panel 2500 wide
-# with the lettering. Footprint stays 2000 x 600 plus the shelf, so both end passages and the staff zone behind are kept.
-dx0, dx1, dS, dN = 6250, 8250, 2500, 3100   # centred on the 2500 panel (X 6000-8500)
+# with the lettering. Footprint 2000 x 800 plus the shelf: stone 350 and a staff worktop 450 deep; both end passages kept, 915 clear behind.
+dx0, dx1, dS, dN = 6250, 8250, 2500, 3300   # centred on the 2500 panel (X 6000-8500)
 BX1 = dx1 - 300                              # east end of the stone block; the shelf runs 300 past it
 box('Desk stone block', 'Reception', 'stone', dx0, BX1, dS, dS + 350, 0, 1050)
 box('Desk stone block (rough top)', 'Reception', 'stone', dx0 + 60, BX1 - 90, dS + 30, dS + 320, 1050, 1090)
@@ -209,8 +209,8 @@ for yy in (170, 1000):
 box('Luggage trolley rail', SV, 'el_lamp', 7710, 7740, 170, 1030, 1720, 1750)
 # --- reception desk seats: guard 2 at the west end next to the stair door (entrance to the 2nd floor), receptionist at the east end
 for xx in (6450, 7150):
-    box('Desk chair seat', SV, 'accent', xx, xx + 500, 3200, 3680, 420, 500)
-    box('Desk chair back', SV, 'accent', xx, xx + 500, 3630, 3680, 500, 950)
+    box('Desk chair seat', SV, 'accent', xx, xx + 500, 3400, 3880, 420, 500)
+    box('Desk chair back', SV, 'accent', xx, xx + 500, 3830, 3880, 500, 950)
 # --- site map of the 30 townhouses, first thing seen on the left of the door
 box('Site map frame', SV, 'steel', 9515, 9530, 2000, 2760, 980, 2120)      # on the security wall next to the sofa and the luggage door
 box('Site map board', SV, 'board', 9505, 9515, 2040, 2720, 1020, 2080)
@@ -503,7 +503,7 @@ _D = [(XW, -900, XE, -900, ''), (-900, YS, -900, YN, ''),                       
       (4880, 2250, 9530, 2250, ''), (5700, 0, 5700, 4290, ''),                   # lobby clear width / depth
       (4300, 2460, 4300, 3830, ''),                                              # corridor
       (6110, 180, 7060, 180, 'door'), (6585, 300, 6585, 2650, ''),               # entrance door, door to reception counter
-      (dx1, 2800, 9530, 2800, ''), (7300, dN, 7300, 4230, ''),                                               # passage desk end - security wall
+      (dx1, 2800, 9530, 2800, ''), (7300, dN, 7300, 4215, ''),                                               # passage desk end - security wall
       (4800, 4150, 5990, 4150, 'door'),                                          # stair entrance opening
       (6250, 4400, 6250, 5490, ''), (5990, 5300, 9350, 5300, '14 x 240'),        # stair width / run
       (9690, 4700, 12390, 4700, ''), (12000, 2810, 12000, 5490, ''),             # luggage room
