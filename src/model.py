@@ -14,7 +14,7 @@ MATS = {  # name: (r,g,b,alpha)
     'steel': (28, 28, 30, 1), 'slab': (242, 242, 240, 1), 'concrete': (118, 120, 122, 1),
     'wood': (150, 106, 72, 1), 'wood_dark': (78, 60, 46, 1), 'marble': (205, 205, 208, 1),
     'stone': (86, 86, 90, 1), 'fabric': (224, 224, 222, 1), 'door': (62, 62, 64, 1),
-    'glass': (170, 200, 215, 0.3), 'green': (62, 122, 60, 1), 'pot': (208, 203, 194, 1),
+    'glass': (170, 200, 215, 0.3), 'mirror': (196, 214, 222, 1), 'green': (62, 122, 60, 1), 'pot': (208, 203, 194, 1),
     'alu': (44, 45, 48, 1), 'rug': (62, 56, 48, 1),
     'z_arrive': (150, 185, 225, 1), 'z_recep': (232, 200, 150, 1), 'z_wait': (165, 210, 170, 1), 'z_lug': (240, 215, 130, 1),
     'z_office': (200, 185, 225, 1), 'z_staff': (170, 215, 215, 1), 'screen': (20, 30, 45, 1), 'asphalt': (70, 72, 76, 1), 'stone': (186, 178, 165, 1), 'paving': (158, 154, 148, 1), 'line_y': (235, 190, 40, 1), 'palm': (58, 122, 62, 1), 'hedge': (92, 132, 72, 1), 'trunk': (122, 96, 70, 1), 'line': (235, 235, 230, 1), 'barrier': (215, 40, 40, 1), 'board': (238, 236, 228, 1),
@@ -159,7 +159,7 @@ wall('Under-stair wall (new)', 'wall', 9395, 9495, 5350, YI)
 
 # wall finishes of the lobby as thin layers on the existing walls: small grey accents, the other walls stay light
 box('Decorative plaster, grey (sofa wall)', 'Partitions', 'plaster', 9522, 9530, 0, 2810, 0, H)
-box('Dark grey paint (niche wall)', 'Partitions', 'paint_dark', 4880, 4888, 0, 2300, 0, H)
+box('Mirror, full niche wall', 'Partitions', 'mirror', 4880, 4890, 0, 2300, 0, H)      # asked by the owner; replaces the dark paint and the blue panels
 
 # ---------------- New: aluminium glazed partition closing the lounge ----------------
 xp = 9610; p0, p1 = 2810, 4290; DW = 900
@@ -239,11 +239,8 @@ for yy in (520, 980, 1440):                                  # three pictures ab
     box('Picture', SV, 'board', 9512, 9530, yy, yy + 400, 1350, 2150)
 for zz in (1450, 1800):                                      # two sconces on the existing wall-light outputs
     cyl('Sconce', SV, 'el_lamp', 9500, 330, 70, 70, zz, zz + 40, 10)
-# niche of the Warehouse Linen wall (500 deep, measured): blue pill panels, two white armchairs, a side table
+# niche of the Warehouse Linen wall (500 deep, measured): full-wall mirror, two white armchairs, a side table
 NX = 4880
-for k, yy in enumerate(range(70, 2250, 275)):
-    for z0, z1 in ([(120, 1300), (1400, H - 120)] if k % 2 == 0 else [(120, 700), (800, 1950), (2050, H - 120)]):
-        box('Pill panel', SV, 'accent', NX, NX + 30, yy, yy + 235, z0, z1)
 for yy in (330, 1530):                       # 500 between the chairs for the side table
     box('Armchair seat', SV, 'white', NX + 60, NX + 760, yy, yy + 700, 250, 430)
     box('Armchair back', SV, 'white', NX + 60, NX + 200, yy, yy + 700, 430, 800)
