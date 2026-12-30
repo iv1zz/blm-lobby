@@ -182,13 +182,14 @@ for a, b, c, d in [(0, XI, 0, 4290), (0, 5990, 4290, YI), (9395, XI, 4290, YI)]:
     box('Ceiling finish', 'Ceiling', 'ceil', a, b, c, d, H - 12, H - 2)
 
 # ---------------- Reception: opposite the entrance door (X 6110-7060), facing the parking; back to the stair wall ----------------
-# desk after the designer's latest render: a rough stone block with a wood shelf for guests, in front of a wood slat panel 2500 wide
+# desk after the designer's latest render: a block that looks like rough stone, built as a frame clad with stone-look wall panels 1200 x 2400
+# (said by the owner), with a wood shelf for guests, in front of a wood slat panel 2500 wide
 # with the lettering. Footprint 2000 x 800 plus the shelf: stone 350 and a staff worktop 450 deep; both end passages kept, 915 clear behind.
 dx0, dx1, dS, dN = 6250, 8250, 2500, 3300   # centred on the 2500 panel (X 6000-8500)
 BX1 = dx1 - 300                              # east end of the stone block; the shelf runs 300 past it
-box('Desk stone block', 'Reception', 'stone', dx0, BX1, dS, dS + 350, 0, 1050)
-box('Desk stone block (rough top)', 'Reception', 'stone', dx0 + 60, BX1 - 90, dS + 30, dS + 320, 1050, 1090)
-box('Desk stone block (rough face)', 'Reception', 'stone', dx0 + 150, BX1 - 350, dS - 40, dS, 80, 960)
+box('Desk block, stone-look wall panel', 'Reception', 'stone', dx0, BX1, dS, dS + 350, 0, 1050)
+box('Desk block, stone-look wall panel (rough top)', 'Reception', 'stone', dx0 + 60, BX1 - 90, dS + 30, dS + 320, 1050, 1090)
+box('Desk block, stone-look wall panel (rough face)', 'Reception', 'stone', dx0 + 150, BX1 - 350, dS - 40, dS, 80, 960)
 box('Desk stone return', 'Reception', 'stone', dx0, dx0 + 120, dS + 350, dN, 0, 1050)
 box('Desk worktop', 'Reception', 'wood_dark', dx0 + 120, BX1, dS + 350, dN, 700, 740)                    # staff worktop behind the block
 box('Desk guest shelf', 'Reception', 'wood', 7050, dx1, dS - 300, dS, 720, 800)                          # wood shelf on the guest side, as on the render
