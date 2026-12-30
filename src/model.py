@@ -183,15 +183,15 @@ for a, b, c, d in [(0, XI, 0, 4290), (0, 5990, 4290, YI), (9395, XI, 4290, YI)]:
 
 # ---------------- Reception: opposite the entrance door (X 6110-7060), facing the parking; back to the stair wall ----------------
 # desk after the designer's latest render, built as an ordinary table inside a shell: front wall and two end walls clad with
-# stone-look wall panels 1200 x 2400 x 50 (said by the owner), a staff table 600 deep between them with free leg space,
+# stone-look wall panels 1200 x 2400 x 50 (said by the owner), a staff table 1500 x 650 between them (walls 100 thick) with free leg space,
 # a wood top on the front wall (no panel on top) and a wood shelf for guests. Footprint 2000 x 750 plus the shelf.
 dx0, dx1, dS, dN = 6250, 8250, 2500, 3250   # centred on the 2500 panel (X 6000-8500)
 BX1 = dx1 - 300                              # east end of the block; the shelf runs 300 past it
-box('Desk front wall, stone-look panel', 'Reception', 'stone', dx0, BX1, dS, dS + 150, 0, 1050)
-box('Desk end wall, stone-look panel', 'Reception', 'stone', dx0, dx0 + 150, dS + 150, dN, 0, 1050)
-box('Desk end wall, stone-look panel', 'Reception', 'stone', BX1 - 150, BX1, dS + 150, dN, 0, 1050)
+box('Desk front wall, stone-look panel', 'Reception', 'stone', dx0, BX1, dS, dS + 100, 0, 1050)
+box('Desk end wall, stone-look panel', 'Reception', 'stone', dx0, dx0 + 100, dS + 100, dN, 0, 1050)
+box('Desk end wall, stone-look panel', 'Reception', 'stone', BX1 - 100, BX1, dS + 100, dN, 0, 1050)
 box('Desk wood top', 'Reception', 'wood', dx0 - 20, BX1 + 20, dS - 20, dS + 280, 1050, 1090)
-box('Desk staff table', 'Reception', 'wood_dark', dx0 + 150, BX1 - 150, dS + 150, dN, 700, 740)          # legs go under it
+box('Desk staff table', 'Reception', 'wood_dark', dx0 + 100, BX1 - 100, dS + 100, dN, 700, 740)          # legs go under it
 box('Desk guest shelf', 'Reception', 'wood', 7050, dx1, dS - 300, dS, 720, 800)                          # wood shelf on the guest side, as on the render
 box('Desk guest shelf end', 'Reception', 'wood', BX1, dx1, dS, dS + 350, 720, 800)
 # back wall on the existing stair wall: wood slat panel 2500 wide (width given by the owner), full height
@@ -209,7 +209,7 @@ for yy in (170, 1000):
     box('Luggage trolley post', SV, 'el_lamp', 7710, 7740, yy, yy + 30, 220, 1750)
 box('Luggage trolley rail', SV, 'el_lamp', 7710, 7740, 170, 1030, 1720, 1750)
 # --- reception desk seats: guard 2 at the west end next to the stair door (entrance to the 2nd floor), receptionist at the east end
-for xx in (6480, 7220):
+for xx in (6450, 7250):
     box('Desk chair seat', SV, 'accent', xx, xx + 500, 3200, 3680, 420, 500)
     box('Desk chair back', SV, 'accent', xx, xx + 500, 3630, 3680, 500, 950)
 # --- site map of the 30 townhouses, first thing seen on the left of the door
